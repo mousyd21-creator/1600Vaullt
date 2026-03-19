@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resources</title>
+    <link rel="icon" href="hero/logo.png" />
+    <script defer 
+  async 
+  crossorigin="anonymous" 
+  data-clerk-publishable-key="pk_test_cHJlc2VudC1zaGFyay01MC5jbGVyay5hY2NvdW50cy5kZXYk" 
+  src="https://allowed-marlin-55.clerk.accounts.dev/npm/@clerk/clerk-js@latest/dist/clerk.browser.js" 
+  type="text/javascript">
+</script>
+    <style>
+      .head,
+      .subhead {
+        text-align: center;
+        font-family: "Inter", sans-serif;
+      }
+      .head {
+        font-size: 2.5rem;
+        font-weight: 500;
+        color: #1e293b;
+        margin-top: 60px;
+        margin-bottom: 10px;
+      }
+      .head + .subhead {
+        font-size: 1.1rem;
+        color: #64748b;
+        max-width: 600px;
+        margin: 0 auto 50px auto;
+        line-height: 1.6;
+      }
+      .resourceContainer {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        padding: 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+        font-family: "Inter", sans-serif;
+      }
+      .rec {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .rec:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .resourceContainer span {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #1e293b;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .resourceContainer p {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 24px;
+        flex-grow: 1;
+      }
+      .resourceContainer button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #f1f5f9;
+        color: #475569;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .resourceContainer button:hover {
+        background-color: #4f86f7;
+        color: white;
+      }
+      .resourceContainer button svg {
+        width: 16px;
+        height: 16px;
+      }
+      .resourceContainer button:hover svg {
+        stroke: white;
+      }
+      .cardimg {
+        width: 100%;
+        height: 50px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .khanbg {
+        background-image: url(resources/khan.png);
+      }
+      .collegebg {
+        background-image: url(resources/college.png);
+        background-size: contain;
+      }
+      .bluebookbg {
+        background-image: url(resources/bluebook.png);
+      }
+      .page-wrapper {
+        width: 90%;
+        max-width: 800px;
+        text-align: center;
+      }
+      .btn-download {
+        padding: 10px !important; 
+        background-color: #f1f5f9;
+        color: #475569;
+      }
+
+      .btn-download:hover {
+        background-color: #0f172a !important;
+        color: white !important;
+      }
+      .tooltip-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .tooltip-wrapper::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 125%; 
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #1e293b;
+        color: #fff;
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        z-index: 10;
+      }
+
+      .tooltip-wrapper::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 5px;
+        border-style: solid;
+        border-color: #1e293b transparent transparent transparent;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+      .tooltip-wrapper:hover::after,
+      .tooltip-wrapper:hover::before {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-5px);
+      }
+      .desmosbg {
+  background-image: url('resources/desmos.png');
+}
+      .englishbg {
+  background-image: url('resources/english.png');
+  
+  
+}
+    .vocabbg {
+  background-image: url('resources/vocab.png');
+}
+    </style>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+<header>
+  <nav class="navbar">
+    <div class="nav-logo-container">
+      <a href="index.html" class="nav-logo">
+        <img src="hero/logo.png" alt="1600VAULT" />
+      </a>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="nav-overlay"></label>
+    
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="questions.html">Question Bank</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <div class="nav-actions mobile-only">
+  <div class="sign-out-container"></div> 
+
+    <button class="btn-log">
+      <div class="btn-content">
+        <svg>...</svg>
+        <span>Log In</span>
+      </div>
+    </button>
+  </div>
+</div>
+    </ul>
+
+    <div class="nav-actions desktop-only">
+  <div class="sign-out-container"></div> 
+
+    <button class="btn-log">
+      <div class="btn-content">
+        <svg>...</svg>
+        <span>Log In</span>
+      </div>
+    </button>
+</div>
+
+    <label for="menu-toggle" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+  </nav>
+</header>
+    <br /><br /><br /><br /><br />
+    <h1 class="head">SAT Resources</h1>
+    <p class="subhead">
+      Use this resources section to find useful website platforms to help you
+      prepare for the SAT.
+    </p>
+    <div class="resourceContainer">
+      <div class="khanacademy rec">
+        <div class="cardimg khanbg"></div>
+        <span>Khan academy</span>
+        <p>
+          Free SAT practice questions, lessons, and full-length practice tests.
+          Good for beginners
+        </p>
+        <a
+          href="https://www.khanacademy.org/test-prep/digital-sat"
+          target="_blank"
+        >
+          <button>
+            Learn More
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+        </a>
+      </div>
+      <div class="collegeboard rec">
+        <div class="cardimg collegebg"></div>
+        <span>College Board</span>
+        <p>
+          Official SAT practice tests and study materials from the test maker.
+        </p>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <a
+            href="https://satsuiteeducatorquestionbank.collegeboard.org/digital/search"
+            target="_blank"
+          >
+            <button>
+              Learn More
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </a>
+
+          <div
+            class="tooltip-wrapper"
+            data-tooltip="Click to download official SAT guide made by Collegeboard"
+          >
+            <a
+              href="resources/_OceanofPDF.com_The_Official_SAT_Study_Guide_2nd_Edition_by_The_College_Board_-_college_board.pdf"
+              download
+            >
+              <button class="btn-download">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="bluebook rec">
+        <div class="cardimg bluebookbg"></div>
+        <span>BlueBook</span>
+        <p>
+          The official digital testing app for the SAT, PSAT, and AP Exams,
+          where students can take full-length practice tests made by the test
+          maker.
+        </p>
+        <div style="display: flex; gap: 10px; align-items: center">
+          <a href="https://bluebook.collegeboard.org/" target="_blank">
+            <button>
+              Learn More
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </a>
+
+          <div
+            class="tooltip-wrapper"
+            data-tooltip="Download Bluebook"
+          >
+            <a href="resources/Bluebook Setup 0.9.490.exe" download>
+              <button class="btn-download">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br /><br />
+<h1 class="head">SAT Study Methods</h1>
+<p class="subhead">
+  Master the essential tools and strategies needed to excel in both the Math and Reading & Writing sections.
+</p>
+
+<div class="resourceContainer">
+  <div class="desmoscard rec">
+    <div class="cardimg desmosbg"></div>
+    <span>Desmos Mastery</span>
+    <p>
+      Learn how to use the built-in graphing calculator to solve complex algebra, functions, and geometry problems efficiently.
+    </p>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="https://youtu.be/e-O4nwVHQ-Y?si=cresqOz18G24Lral" target="_blank">
+        <button>View Video</button>
+      </a>
+    </div>
+  </div>
+
+  <div class="englishcard rec">
+    <div class="cardimg englishbg"></div>
+    <span>English Strategies</span>
+    <p>
+      Mastering grammar rules, punctuation, and rhetorical synthesis for the Writing section, plus effective reading passage analysis. Watch this video of someone solving a practice test and try to embody their techniques
+    </p>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="https://youtu.be/6UJqvcB5asA?si=m9aReGPK-uiVtW5s" target="_blank">
+        <button>View Video</button>
+      </a>
+  
+    </div>
+  </div>
+
+  <div class="vocabcard rec">
+    <div class="cardimg vocabbg"></div>
+    <span>High-Frequency Vocab</span>
+    <p>
+      Focus on vocabulary words that frequently appear in Digital SAT passages to improve comprehension and speed.  
+    </p>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="https://youtu.be/l14tTDFFbtU?si=B8pJbg2225uP0XkZ" target="_blank">
+        <button>View Video</button>
+      </a>
+      <div class="tooltip-wrapper" data-tooltip="Download 1000 Must-Know Words">
+        <a href="resources/sat.vocab.pdf" download>
+          <button class="btn-download">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+    <footer class="site-footer">
+      <div class="footer-content">
+        <p>© 2026 1600Vault.</p>
+        <p class="disclaimer">
+          SAT® is a trademark registered and owned by the College Board®, which
+          is not affiliated with and does not endorse this site.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

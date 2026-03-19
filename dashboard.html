@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1600Vault | Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  <script defer 
+  async 
+  crossorigin="anonymous" 
+  data-clerk-publishable-key="pk_test_cHJlc2VudC1zaGFyay01MC5jbGVyay5hY2NvdW50cy5kZXYk" 
+  src="https://allowed-marlin-55.clerk.accounts.dev/npm/@clerk/clerk-js@latest/dist/clerk.browser.js" 
+  type="text/javascript">
+</script>
+<script defer src="script.js"></script>
+<script defer src="dashboard-logic.js"></script>
+    <style>
+        .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 40px 5%;
+    margin-top: 80px;
+
+    justify-content: center;   
+    max-width: 1000px;       
+    margin-left: auto;         
+    margin-right: auto;
+}
+
+.prediction-box {
+    grid-column: 1 / -1; 
+    width: 100%;
+    
+}
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #003366;
+            margin: 10px 0;
+        }
+
+        .prediction-box {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #003366 0%, #001a33 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .slider-container {
+            margin: 30px 0;
+        }
+
+        input[type=range] {
+            width: 100%;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+
+        .predicted-score {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #38bdf8;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <header>
+  <nav class="navbar">
+    <div class="nav-logo-container">
+      <a href="index.html" class="nav-logo">
+        <img src="hero/logo.png" alt="1600VAULT" />
+      </a>
+    </div>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle" />
+    <label for="menu-toggle" class="nav-overlay"></label>
+    
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="questions.html">Question Bank</a></li>
+      <li><a href="resources.html">Resources</a></li>
+      <div class="nav-actions mobile-only">
+  <div class="sign-out-container"></div> 
+
+    <button class="btn-log">
+      <div class="btn-content">
+        <svg>...</svg>
+        <span>Log In</span>
+      </div>
+    </button>
+  </div>
+</div>
+    </ul>
+
+    <div class="nav-actions desktop-only">
+  <div class="sign-out-container"></div> 
+
+    <button class="btn-log">
+      <div class="btn-content">
+        <svg>...</svg>
+        <span>Log In</span>
+      </div>
+    </button>
+</div>
+
+    <label for="menu-toggle" class="hamburger">
+      <span></span><span></span><span></span>
+    </label>
+  </nav>
+</header>
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h3>Total Questions</h3>
+            <div class="stat-number" id="total-attempted">0</div>
+            <p style="color: #64748b;">Questions attempted this session</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Accuracy</h3>
+            <div class="stat-number" id="accuracy-pct">0%</div>
+            <p><span style="color: #16a34a;" id="correct-count">0 Correct</span> • <span style="color: #dc2626;" id="incorrect-count">0 Wrong</span></p>
+        </div>
+
+        <div class="prediction-box">
+            <h2>SAT Score Predictor</h2>
+            <p>Drag the slider to estimate your score based on correct answers (out of 98 total questions).</p>
+            
+            <div class="slider-container">
+                <input type="range" id="score-slider" min="0" max="98" value="50">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>0 Correct</span>
+                    <span id="slider-val" style="font-weight: bold; font-size: 1.2rem;">50 Questions Correct</span>
+                    <span>98 Correct</span>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <p>Estimated Score</p>
+                <div class="predicted-score" id="final-score">1000</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard-logic.js"></script>
+</body>
+</html>
